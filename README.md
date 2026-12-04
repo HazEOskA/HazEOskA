@@ -55,6 +55,19 @@ $ engineering_mode
 
 ---
 
+## Wybrane prace i dowody · Selected work and evidence
+
+Projektuję systemy agentowe z kontrolą wykonania i dowodami, które można ponownie sprawdzić.  
+I design agent systems with execution controls and evidence that can be checked again.
+
+| Projekt | Zakres dowodu |
+|---|---|
+| [Agent Proof Runtime](https://github.com/HazEOskA/agent-proof-runtime) | Pre-alpha. Deterministyczny fixture, Proof Bundle i lokalna weryfikacja `LOCAL_VERIFIED` / `UNANCHORED`. [Studium projektu](https://osatechgpt.dev/agent-proof-runtime/) |
+| [OSA Proof](https://github.com/HazEOskA/osa-proof) | Integracja na Solana Devnet. [Wersjonowany raport, transakcje i granice weryfikacji](https://github.com/HazEOskA/osa-proof/blob/8681e2c7a30d9fee0d7b0c424685c9539c29f63e/docs/STATUS_2026-11-27.md) |
+| [nsjail](https://github.com/google/nsjail) | Dwie poprawki scalone upstream: [#334](https://github.com/google/nsjail/pull/334) i [#337](https://github.com/google/nsjail/pull/337). |
+
+[Portfolio](https://osatechgpt.dev/) · [Devpost](https://devpost.com/HazEOskA)
+
 ## Ekosystem OSA
 
 **To nie jest jedna aplikacja ani pojedynczy framework.** OSA obejmuje runtime agentów, pamięć, kontrolę dostępu, analitykę, automatyzację, narzędzia dla operatora i odrębną warstwę dowodową. Projekty mają różne poziomy dojrzałości — tabela poniżej nie jest deklaracją, że wszystkie działają produkcyjnie.
