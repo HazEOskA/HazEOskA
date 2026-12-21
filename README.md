@@ -1,11 +1,4 @@
-<!--
-  OSA / HazEOskA — PROFILE README v2.0
-  TARGET: github.com/HazEOskA/HazEOskA/README.md
-  STATUS: PRIVATE PREVIEW — not published.
-  Brand: CARBON #0D1117 · WASP GOLD #FFD700 · EMERALD #00E676
-  Design contract: README używa grafik OSA Ghost z assets/osa-ghost/.
-  Evidence contract: status projektu ≠ status produkcyjny; link do repo ≠ dowód E2E.
--->
+
 
 <div align="center">
 
@@ -31,14 +24,7 @@
   <img src="./assets/osa-ghost/osa-city-hero.jpg" width="100%" alt="OSA City — architektura agentów AI, runtime i warstwa dowodowa" />
 </p>
 
-<!--
-  ASSET #1 / OPCJONALNA NOWA WERSJA HERO: assets/hero.png (1600x400)
-  Prompt: Cinematic dark technology banner, matte carbon #0D1117. Wasp-inspired
-  honeycomb city made of emerald #00E676 circuitry, terminals and data towers;
-  tallest spire highlighted in gold #FFD700 with small symbolic crown. Volumetric
-  light, deep perspective, engineered futuristic atmosphere, no text, 4:1.
-  Gdy grafika będzie dostępna, zastąp wyłącznie ścieżkę powyższego obrazu.
--->
+
 
 ```text
 $ whoami
@@ -76,14 +62,7 @@ I design agent systems with execution controls and evidence that can be checked 
   <img src="./assets/osa-ghost/osa-city-ecosystem.jpg" width="100%" alt="Mapa ekosystemu OSA — runtime, control plane, brain i proof" />
 </p>
 
-<!--
-  ASSET #2 / ALTERNATYWNA MAPA: assets/osa-architecture.png (1600x900)
-  Prompt: Isometric futuristic blueprint of OSA agent operating system, central
-  tower "OSA CORE", six satellite platforms for security, research, cloud,
-  production, learning and proof, glowing emerald energy connections and fine
-  gold circuits, deep navy technical grid, clean engineering diagram.
-  Labels large/readable only; no dense microtext.
--->
+
 
 | Warstwa / produkt | Co rozwiązuje | Repo / materiał |
 |:--|:--|:--|
@@ -160,12 +139,7 @@ Zamiast procentów sukcesu bez metodologii: **odsyłam do kodu, dokumentacji, te
 
 ## Doktryna inżynieryjna
 
-<!--
-  ASSET #3 / OPCJONALNY MANIFEST: assets/doctrine.png (1200x600)
-  Prompt: Massive ancient stone tablet with subtle engraved PCB circuitry,
-  golden wasp seal at top, emerald light from below, floating in deep-black
-  atmospheric cyberpunk void; dramatic and restrained, no typography.
--->
+
 
 ```yaml
 contract_first: true         # wymagania i granice przed kodem
@@ -202,25 +176,9 @@ cloud_portability: goal     # architektura nie powinna wiązać z jednym dostawc
 
 </div>
 
-<!--
-  ASSET #4 / PLANOWANY SPRITE SHEET: assets/wasp-hero.png (1600x400)
-  Prompt: Legendary game mascot sheet, original muscular cartoon wasp with
-  massive flexed biceps, yellow-and-black six-pack torso, angry small eyes,
-  translucent buzzing wings, red stinger, dripping golden honey aura and
-  emerald green rim-light, deep carbon background, 90s fighting-game character
-  select, CRT scanlines. Three action poses: flight / sprint / chomping.
-  No text. Sprite-friendly separated silhouettes.
--->
 
-<!--
-  ASSET #5 / PLANOWANY TRIPTYCH: assets/arcade-triptych.png (1600x500)
-  Prompt: Three-panel cohesive retro arcade poster separated by luminous gold
-  frames: (1) buff wasp flapping between green honeycomb columns; (2) same wasp
-  sprint-jumping past spiky plants beneath gold crescent moon; (3) wasp
-  collecting honey dots in emerald neon maze chased by red and blue ghosts.
-  80s CRT grain / scanlines, black-gold-emerald, dynamic crisp composition,
-  no readable text.
--->
+
+
 
 ### Gry i sterowanie
 
@@ -250,12 +208,7 @@ cloud_portability: goal     # architektura nie powinna wiązać z jednym dostawc
 
 ### 🐍 Bonus Round — Snake vs Commits
 
-<!--
-  ASSET #6 / PLANOWANY ARCADE SNAKE: assets/snake.png (1600x400)
-  Prompt: A luminous emerald pixel-snake eating golden contribution squares
-  inside a GitHub-like dark contribution grid. Retro arcade cabinet marquee,
-  restrained pixel clouds, CRT scanlines, high contrast, no text.
--->
+
 
 Snake w formie animowanej siatki commitów może wrócić tutaj po odtworzeniu gałęzi generującej SVG. Wskazana wcześniej ścieżka `HazEOskA/HazEOskA:output/github-contribution-grid-snake.svg` nie była dostępna przy przygotowaniu README — dlatego nie wstawiam niedziałającej grafiki.
 
@@ -298,12 +251,7 @@ LAUNCH PACK → CHANGELOG / DECISIONS
 
 ## 📚 Półka inżyniera
 
-<!--
-  ASSET #7 / PLANOWANA BIBLIOTEKA: assets/library.png (1600x500)
-  Prompt: Epic nocturnal technical library, floor-to-ceiling shelves,
-  hovering open books emitting emerald and golden symbols, one warm desk with
-  a glowing terminal, realistic/cinematic painterly lighting, no text.
--->
+
 
 | Temat | Książki |
 |:--|:--|
@@ -347,13 +295,7 @@ Jeśli interesują Cię systemy agentowe AI, runtime governance, MCP, automatyza
   <img src="./assets/osa-ghost/osa-stack-district.jpg" width="100%" alt="OSA Stack District — infrastruktura i komponenty inżynieryjne" />
 </p>
 
-<!--
-  ASSET #8 / OPCJONALNY FINAŁ: assets/castle.png (1600x400)
-  Prompt: Majestic futuristic carbon-black fortress on a hill at night,
-  walls made from large server racks and subtle honeycomb cells, emerald
-  windows, one powerful golden beacon, volumetric mist, deep star field,
-  high-end cyberpunk engineering concept art, no words.
--->
+
 
 ### OSA — BUILD. VERIFY. OPERATE.
 
@@ -367,14 +309,3 @@ Jeśli interesują Cię systemy agentowe AI, runtime governance, MCP, automatyza
 
 </div>
 
-<!--
-  RELEASE CHECKLIST (NIE RENDERUJE SIĘ NA GITHUBIE)
-  [ ] Sprawdzić render na desktopie oraz Androidzie.
-  [ ] Zweryfikować poprawność assetów / badge SVG i widżetów.
-  [ ] Przygotować 8 nowych grafik na podstawie notatek ASSET #1–#8.
-  [ ] OSA ARCADE: utworzyć repo tylko po akceptacji, wrzucić HTML, naprawić sterowanie, przetestować, dopiero wtedy wstawić live URL.
-  [ ] Snake: przywrócić workflow/branch output i zweryfikować SVG przed wstawieniem.
-  [ ] Odświeżyć Proof Board na podstawie aktualnych testów/raportów CI.
-  [ ] Review SEO profilu i weryfikacja portfolio docelowego.
-  [ ] Nie commitować / nie pushować / nie deployować bez osobnej zgody użytkownika.
--->
