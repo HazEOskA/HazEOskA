@@ -1,5 +1,4 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OSATECH — prywatny podgląd profilu</title><link rel="stylesheet" href="ghost.css"><link rel="stylesheet" href="zatrucie.css"></head><body><div class="frame"><header class="ghost"><b>OSATECH · ARAS × OSA</b><small>GHOST / PRYWATNY PODGLĄD</small><a href="OSA-ARCADE.html">Otwórz trzy gry offline</a></header><main>
-
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OSATECH — prywatny podgląd profilu</title><link rel="stylesheet" href="ghost.css"><link rel="stylesheet" href="zatrucie.css"></head><body><div class="frame"><header class="ghost"><b>OSATECH · GHOST OSA</b><small>GHOST / PRYWATNY PODGLĄD</small><a href="OSA-ARCADE.html">Otwórz trzy gry offline</a></header><main>
 <div align="center">
 
 <img src="./assets/osa-ghost/osa-logo.png" width="104" alt="Logo OSA — HazEOskA" />
@@ -11,23 +10,71 @@ SYSTEMS ARCHITECT · AI RUNTIME ENGINEER</h3>
 <em>Projektuję środowiska, w których agent nie tylko odpowiada — ale
 wykonuje zadania w określonych granicach, zapisuje zdarzenia i
 przedstawia weryfikowalne dowody.</em></p>
-<p><a href="https://osatechgpt.dev/"><span class="badge">OSA TECH</span></a> <a
-href="https://github.com/HazEOskA/osa-proof"><span class="badge">Proof First</span></a> <a href="https://github.com/HazEOskA"><span class="badge">GitHub</span></a> <a href="#doktryna-inżynieryjna"><span class="badge">Architecture</span></a></p>
-<p><strong><a href="https://osatechgpt.dev/">🌐 OsaTechGPT</a></strong>
-· <strong><a href="https://osatechgpt.dev/">💻
-Engineering Portfolio</a></strong> · <strong><a
+<p><a href="https://osatechgpt.dev/"><img
+src="https://img.shields.io/badge/OSA-TECH-FFD700?style=for-the-badge&amp;labelColor=0D1117"
+alt="OSA TECH" /></a> <a
+href="https://github.com/HazEOskA/osa-proof"><img
+src="https://img.shields.io/badge/CLAIM_%E2%89%A0_PROOF-00E676?style=for-the-badge&amp;labelColor=0D1117"
+alt="Proof First" /></a> <a href="https://github.com/HazEOskA"><img
+src="https://img.shields.io/badge/GITHUB-HAZEOSKA-FFFFFF?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=0D1117"
+alt="GitHub" /></a> <a href="#doktryna-inżynieryjna"><img
+src="https://img.shields.io/badge/ARCHITECTURE-CONTRACT_FIRST-FFD700?style=for-the-badge&amp;labelColor=0D1117"
+alt="Architecture" /></a></p>
+<p><strong><a href="https://osatechgpt.dev/">🌐 Portfolio
+OsaTechGPT</a></strong> · <strong><a
 href="https://github.com/HazEOskA/osa-proof">🧾 OSA
 Proof</a></strong></p>
 </div>
 
-<div class="incident-stages">CORE → ARCHIWUM → PROOF → TOWER</div>
+<h2 id="najmocniejsze-dowody--selected-engineering-work">Najmocniejsze
+dowody · Selected engineering work</h2>
+<ul>
+<li><strong><a href="https://github.com/HazEOskA/osa-proof">OSA
+Proof</a></strong> · Agent wykonuje krok, a odbiorca może sprawdzić kwit
+zamiast ufać samemu „gotowe”. <a
+href="https://github.com/HazEOskA/osa-proof/actions/runs/38604981339">Zielony
+test CI z rzeczywistym SDK Mastra</a> potwierdza przepływ SDK → HTTP →
+kwit w środowisku testowym. Osobno: <a
+href="https://github.com/HazEOskA/osa-proof/blob/8681e2c7a30d9fee0d7b0c424685c9539c29f63e/docs/STATUS_2026-11-27.md">raport
+dwóch wykonanych zadań i odsyłacze do Solana Devnet</a>. To nie jest
+Mainnet ani potwierdzenie bieżącej produkcji.</li>
+<li><strong><a href="https://github.com/google/nsjail">Google nsjail</a>
+· 2 PR-y scalone upstream.</strong> <a
+href="https://github.com/google/nsjail/pull/334">#334</a> zatrzymuje
+start, gdy nie można nałożyć jawnie wymaganej ochrony montowania. <a
+href="https://github.com/google/nsjail/pull/337">#337</a> poprawia
+przepełnienie przy przeliczaniu limitów zasobów.</li>
+<li><strong><a href="https://github.com/mvplab-ai/boxfork">Boxfork</a> ·
+3 PR-y scalone upstream.</strong> <a
+href="https://github.com/mvplab-ai/boxfork/pull/207">#207</a> zachowuje
+oznaczenie daemona na woluminach; <a
+href="https://github.com/mvplab-ai/boxfork/pull/208">#208</a> obsługuje
+zmianę rozmiaru terminala podczas otwierania sesji; <a
+href="https://github.com/mvplab-ai/boxfork/pull/209">#209</a> poprawia
+zamykanie połączeń w narzędziu testowym TLS.</li>
+<li><strong><a
+href="https://github.com/HazEOskA/neurosa-human-brain/pull/16">NeurOSA ↔︎
+OSA Proof</a></strong> · Scalone po obu stronach: runtime One i import
+kontekstu w <a
+href="https://github.com/HazEOskA/neurosa-human-brain/pull/16">NeurOSA
+#16</a>, kontrakt HISTORY i lokalny panel pamięci w <a
+href="https://github.com/HazEOskA/osa-proof/pull/82">OSA Proof #82</a>.
+To dowód zmian w kodzie, nie zdalnego działania na telefonie.</li>
+<li><strong><a
+href="https://github.com/HazEOskA/agent-proof-runtime">Agent Proof
+Runtime</a></strong> · Oddzielny projekt do weryfikacji Proof Bundle. <a
+href="https://github.com/HazEOskA/agent-proof-runtime/blob/6135391d866afab5da7b708316147431b0f625e1/docs/LIVE_VALIDATION.md">Raport
+pojedynczej próby lokalnej</a> dokumentuje wynik
+<code>LOCAL_VERIFIED</code> i brak zewnętrznego zakotwiczenia
+(<code>UNANCHORED</code>).</li>
+</ul>
+<p><a href="https://osatechgpt.dev/">Portfolio</a> · <a
+href="https://devpost.com/HazEOskA">Devpost</a></p>
 <p align="center">
-  <img src="./assets/banery/01-osa-ghost.jpg" width="100%" alt="Baba Jaga / Ghost OSA / Arek" />
+  <img src="./assets/banery/01-osa-ghost.jpg" width="100%" alt="Baba Jaga / Ghost OSA" />
   <br />
   <img src="./assets/ilustracje/osa-city-hero.jpg" width="100%" alt="OSA City — architektura agentów AI, runtime i warstwa dowodowa" />
 </p>
-
-
 
 <pre class="text"><code>$ whoami
   → Bartosz Osiński · HazEOskA · OsaTechGPT
@@ -42,44 +89,6 @@ $ engineering_mode
 nadzoru i weryfikacji pracy agentów AI.</strong></p>
 </blockquote>
 <hr />
-<h2 id="wybrane-prace-i-dowody--selected-work-and-evidence">Wybrane
-prace i dowody · Selected work and evidence</h2>
-<p>Projektuję systemy agentowe z kontrolą wykonania i dowodami, które
-można ponownie sprawdzić.<br />
-I design agent systems with execution controls and evidence that can be
-checked again.</p>
-<table>
-<thead>
-<tr class="header">
-<th>Projekt</th>
-<th>Zakres dowodu</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="https://github.com/HazEOskA/agent-proof-runtime">Agent
-Proof Runtime</a></td>
-<td>Pre-alpha. Deterministyczny fixture, Proof Bundle i lokalna
-weryfikacja <code>LOCAL_VERIFIED</code> / <code>UNANCHORED</code>. <a
-href="https://osatechgpt.dev/agent-proof-runtime/">Studium
-projektu</a></td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/HazEOskA/osa-proof">OSA Proof</a></td>
-<td>Integracja na Solana Devnet. <a
-href="https://github.com/HazEOskA/osa-proof/blob/8681e2c7a30d9fee0d7b0c424685c9539c29f63e/docs/STATUS_2026-11-27.md">Wersjonowany
-raport, transakcje i granice weryfikacji</a></td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/google/nsjail">nsjail</a></td>
-<td>Dwie poprawki scalone upstream: <a
-href="https://github.com/google/nsjail/pull/334">#334</a> i <a
-href="https://github.com/google/nsjail/pull/337">#337</a>.</td>
-</tr>
-</tbody>
-</table>
-<p><a href="https://osatechgpt.dev/">Portfolio</a> · <a
-href="https://devpost.com/HazEOskA">Devpost</a></p>
 <h2 id="ekosystem-osa">Ekosystem OSA</h2>
 <p><strong>To nie jest jedna aplikacja ani pojedynczy
 framework.</strong> OSA obejmuje runtime agentów, pamięć, kontrolę
@@ -91,8 +100,6 @@ poniżej nie jest deklaracją, że wszystkie działają produkcyjnie.</p>
   <br />
   <img src="./assets/ilustracje/osa-city-ecosystem.jpg" width="100%" alt="Mapa ekosystemu OSA — runtime, control plane, brain i proof" />
 </p>
-
-
 
 <table>
 <thead>
@@ -129,7 +136,8 @@ href="https://github.com/HazEOskA/agent-proof-runtime">agent-proof-runtime</a></
 <td style="text-align: left;"><strong>🧠 NeurOSA</strong></td>
 <td style="text-align: left;">Docelowo: wspólna, trwała pamięć dla
 agentów przez connector i Brain API</td>
-<td style="text-align: left;">neurosa-human-brain</td>
+<td style="text-align: left;"><a
+href="https://github.com/HazEOskA/neurosa-human-brain">neurosa-human-brain</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>☁️ Cloud Workspace</strong></td>
@@ -157,9 +165,8 @@ OSA</a></strong></td>
 <td style="text-align: left;"><strong>🎓 OSA Academy</strong></td>
 <td style="text-align: left;">Edukacja od podstaw do samodzielnego
 budowania systemów AI</td>
-<td style="text-align: left;"><strong><a
-href="https://github.com/HazEOskA/osa-academy">osa-academy</a></strong>
-· repo utworzone, produkt w przygotowaniu</td>
+<td style="text-align: left;">Projekt w przygotowaniu; brak
+potwierdzonego publicznego repo</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>🔧 Execution Force</strong></td>
@@ -209,7 +216,7 @@ wiarygodnego PASS.</strong> Hash i <code>ProofReceipt</code> pomagają
 wykazać integralność oraz historię zarejestrowanych artefaktów — nie
 gwarantują prawdziwości dowolnego twierdzenia modelu.</p>
 <p align="center">
-  <img src="./assets/banery/03-mission-flow.jpg" width="100%" alt="Arek / Operating Flow" />
+  <img src="./assets/banery/03-mission-flow.jpg" width="100%" alt="OSA / Operating Flow" />
   <br />
   <img src="./assets/ilustracje/osa-operating-flow.jpg" width="100%" alt="OSA operating flow — od intencji do działania i weryfikacji" />
 </p>
@@ -233,15 +240,15 @@ README, nie do ponownie wykonanych tutaj testów.</p>
 <td style="text-align: left;"><strong>OSA Core</strong></td>
 <td style="text-align: left;">Kernel, API, runtime, organizer, testy i
 workflow CI</td>
-<td style="text-align: left;">Kod oraz instrukcja uruchomienia
-dostępne</td>
+<td style="text-align: left;">Publiczne repo; gotowość poszczególnych
+modułów nie jest tu oceniana</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>OSA Proof</strong></td>
 <td style="text-align: left;">Schemat <code>ProofReceipt</code>,
 fixture, release gates, audyt, sample bundle</td>
-<td style="text-align: left;"><code>v0.1.0</code> —
-<strong>BLOCKED</strong> na wymaganych bramkach pełnego wydania</td>
+<td style="text-align: left;">Publiczne artefakty i CI; opisane bramki
+wydania <code>v0.1.0</code> to osobny zakres</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Sherlock OSA</strong></td>
@@ -252,8 +259,8 @@ dokumentacja i workflow CI</td>
 <tr class="even">
 <td style="text-align: left;"><strong>OSA Academy</strong></td>
 <td style="text-align: left;">Repo nowego produktu edukacyjnego</td>
-<td style="text-align: left;"><strong>EARLY</strong> — repo bez
-opublikowanego README</td>
+<td style="text-align: left;"><strong>EARLY</strong> — brak
+potwierdzonego publicznego repo</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>OSA ARCADE</strong></td>
@@ -278,8 +285,6 @@ Core</a></p>
 
 <hr />
 <h2 id="doktryna-inżynieryjna">Doktryna inżynieryjna</h2>
-
-
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">contract_first</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">         # wymagania i granice przed kodem</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">human_approval</span><span class="kw">:</span><span class="at"> required</span><span class="co">     # mutacje i deploye nie wynikają z samej rozmowy</span></span>
@@ -303,16 +308,19 @@ trzy gry, jeden bohater</h2>
 <h3 id="honeybee-napakowana-osa">🐝 NAPAKOWANA OSA</h3>
 <p><strong>Bicepsy. Sześciopak. Skrzydła. Żądło. Zero taryfy
 ulgowej.</strong></p>
-<p><a href="#gry-i-sterowanie"><span class="badge">OSO-FLAPPY</span></a> <a href="#gry-i-sterowanie"><span class="badge">OSA-RUNNER</span></a> <a href="#gry-i-sterowanie"><span class="badge">PAC-OSA</span></a></p>
+<p><a href="#gry-i-sterowanie"><img
+src="https://img.shields.io/badge/OSO--FLAPPY-HONEY_FLIGHT-00E676?style=for-the-badge&amp;labelColor=0D1117"
+alt="OSO-FLAPPY" /></a> <a href="#gry-i-sterowanie"><img
+src="https://img.shields.io/badge/OSA--RUNNER-NIGHT_SPRINT-FFD700?style=for-the-badge&amp;labelColor=0D1117"
+alt="OSA-RUNNER" /></a> <a href="#gry-i-sterowanie"><img
+src="https://img.shields.io/badge/PAC--OSA-HONEY_MAZE-E63946?style=for-the-badge&amp;labelColor=0D1117"
+alt="PAC-OSA" /></a></p>
 <p><code>HTML5 Canvas</code> · <code>JavaScript</code> ·
 <code>WebAudio</code> · <code>localStorage</code> ·
 <code>0 dependencies</code></p>
-<p><strong>STATUS: TRZY GRY OFFLINE · BRAK PUBLIKACJI</strong></p>
+<p><strong>STATUS: TRZY GRY OFFLINE · BEZ POTWIERDZONEGO WDROŻENIA
+WWW</strong></p>
 </div>
-
-
-
-
 
 <h3 id="gry-i-sterowanie">Gry i sterowanie</h3>
 <table>
@@ -359,7 +367,7 @@ planszy, a PAC-OSA ma przyciski kierunku. Jeśli przeglądarka blokuje
 potwierdzonego wdrożenia. Przycisk powinien pojawić się dopiero po
 publikacji repo, GitHub Pages i teście na desktopie oraz Androidzie.</p>
 <p><strong>Następny poziom (plan, nie implementacja):</strong> finalny
-sprite sheet napakowanej osy, oraz finałowy boss fight <strong>KING
+sprite sheet napakowanej osy oraz finałowy boss fight <strong>KING
 GHOST</strong> w PAC-OSA.</p>
 <h3 id="trophy-hall-of-fame">🏆 HALL OF FAME</h3>
 <table>
@@ -392,8 +400,6 @@ GHOST</strong> w PAC-OSA.</p>
 pomiędzy urządzeniami.</em></p>
 <h3 id="snake-bonus-round--snake-vs-commits">🐍 Bonus Round — Snake vs
 Commits</h3>
-
-
 <p>Snake w formie animowanej siatki commitów może wrócić tutaj po
 odtworzeniu gałęzi generującej SVG. Wskazana wcześniej ścieżka
 <code>HazEOskA/HazEOskA:output/github-contribution-grid-snake.svg</code>
@@ -403,7 +409,27 @@ niedziałającej grafiki.</p>
 <h2 id="stack--sposób-budowania">Stack &amp; sposób budowania</h2>
 <div align="center">
 
-<p><span class="badge">TypeScript</span> <span class="badge">JavaScript</span> <span class="badge">Python</span> <span class="badge">Node.js</span> <span class="badge">React</span> <span class="badge">Docker</span> <span class="badge">GitHub Actions</span> <span class="badge">PostgreSQL</span> <span class="badge">Vercel</span> <span class="badge">Azure</span></p>
+<p><img
+src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white"
+alt="TypeScript" /> <img
+src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&amp;logo=javascript&amp;logoColor=black"
+alt="JavaScript" /> <img
+src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white"
+alt="Python" /> <img
+src="https://img.shields.io/badge/Node.js-339933?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"
+alt="Node.js" /> <img
+src="https://img.shields.io/badge/React-149ECA?style=flat-square&amp;logo=react&amp;logoColor=white"
+alt="React" /> <img
+src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white"
+alt="Docker" /> <img
+src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&amp;logo=githubactions&amp;logoColor=white"
+alt="GitHub Actions" /> <img
+src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&amp;logo=postgresql&amp;logoColor=white"
+alt="PostgreSQL" /> <img
+src="https://img.shields.io/badge/Vercel-000000?style=flat-square&amp;logo=vercel&amp;logoColor=white"
+alt="Vercel" /> <img
+src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&amp;logo=microsoftazure&amp;logoColor=white"
+alt="Azure" /></p>
 </div>
 
 <pre class="text"><code>PROJECT INTAKE
@@ -423,8 +449,6 @@ występują w każdej aplikacji. Docelowo rozwiązania mają być przenośne
 między chmurami i własną infrastrukturą.</p>
 <hr />
 <h2 id="books-półka-inżyniera">📚 Półka inżyniera</h2>
-
-
 <table>
 <thead>
 <tr class="header">
@@ -472,10 +496,10 @@ jest tylko deklaracją.</em></p>
 <div align="center">
 
 <a href="https://github.com/HazEOskA">
-  <span class="badge">Statystyki aktywności GitHub HazEOskA, zewnętrzny widget</span>
+  <img src="https://github-readme-stats.vercel.app/api?username=HazEOskA&show_icons=true&theme=chartreuse-dark&hide_border=true" height="158" alt="Statystyki aktywności GitHub HazEOskA, zewnętrzny widget" />
 </a>
 <a href="https://github.com/HazEOskA?tab=repositories">
-  <span class="badge">Języki repozytoriów HazEOskA, zewnętrzny widget</span>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=HazEOskA&layout=compact&theme=chartreuse-dark&hide_border=true" height="158" alt="Języki repozytoriów HazEOskA, zewnętrzny widget" />
 </a>
 
 <p><sub>Widżety pochodzą z usług zewnętrznych. Nie są raportami jakości
@@ -493,21 +517,22 @@ porównaj obietnice z kodem.</p>
 <div align="center">
 
 <p align="center">
-  <img src="./assets/banery/05-the-stack.jpg" width="100%" alt="ARAS × OSA / Stack District" />
+  <img src="./assets/banery/05-the-stack.jpg" width="100%" alt="OSA / Stack District" />
   <br />
   <img src="./assets/ilustracje/osa-stack-district.jpg" width="100%" alt="OSA Stack District — infrastruktura i komponenty inżynieryjne" />
 </p>
 
-
-
 <h3 id="osa--build-verify-operate">OSA — BUILD. VERIFY. OPERATE.</h3>
-<p><a href="https://osatechgpt.dev/"><span class="badge">WEBSITE</span></a> <a
-href="https://osatechgpt.dev/"><span class="badge">PORTFOLIO</span></a> <a
-href="https://github.com/HazEOskA?tab=repositories"><span class="badge">REPOS</span></a></p>
+<p><a href="https://osatechgpt.dev/"><img
+src="https://img.shields.io/badge/ENTER-OSATECHGPT.DEV-00E676?style=for-the-badge&amp;labelColor=0D1117"
+alt="WEBSITE" /></a> <a href="https://osatechgpt.dev/"><img
+src="https://img.shields.io/badge/OPEN-ENGINEERING_PORTFOLIO-FFD700?style=for-the-badge&amp;labelColor=0D1117"
+alt="PORTFOLIO" /></a> <a
+href="https://github.com/HazEOskA?tab=repositories"><img
+src="https://img.shields.io/badge/EXPLORE-GITHUB_REPOS-FFFFFF?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=0D1117"
+alt="REPOS" /></a></p>
 <p><strong>„Sprawdź, nie wierz.”</strong> 🐝</p>
-<span class="badge">Licznik odwiedzin profilu GitHub — usługa zewnętrzna</span>
+<img src="https://komarev.com/ghpvc/?username=HazEOskA&style=flat-square&color=00E676&label=PROFILE+VIEWS" alt="Licznik odwiedzin profilu GitHub — usługa zewnętrzna" />
 
 </div>
-
-
 </main></div></body></html>

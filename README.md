@@ -16,12 +16,22 @@
 [![GitHub](https://img.shields.io/badge/GITHUB-HAZEOSKA-FFFFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117)](https://github.com/HazEOskA)
 [![Architecture](https://img.shields.io/badge/ARCHITECTURE-CONTRACT_FIRST-FFD700?style=for-the-badge&labelColor=0D1117)](#doktryna-inżynieryjna)
 
-**[🌐 OsaTechGPT](https://osatechgpt.dev/)** · **[💻 Engineering Portfolio](https://osatechgpt.dev/)** · **[🧾 OSA Proof](https://github.com/HazEOskA/osa-proof)**
+**[🌐 Portfolio OsaTechGPT](https://osatechgpt.dev/)** · **[🧾 OSA Proof](https://github.com/HazEOskA/osa-proof)**
 
 </div>
 
+## Najmocniejsze dowody · Selected engineering work
+
+- **[OSA Proof](https://github.com/HazEOskA/osa-proof)** · Agent wykonuje krok, a odbiorca może sprawdzić kwit zamiast ufać samemu „gotowe”. [Zielony test CI z rzeczywistym SDK Mastra](https://github.com/HazEOskA/osa-proof/actions/runs/38604981339) potwierdza przepływ SDK → HTTP → kwit w środowisku testowym. Osobno: [raport dwóch wykonanych zadań i odsyłacze do Solana Devnet](https://github.com/HazEOskA/osa-proof/blob/8681e2c7a30d9fee0d7b0c424685c9539c29f63e/docs/STATUS_2026-11-27.md). To nie jest Mainnet ani potwierdzenie bieżącej produkcji.
+- **[Google nsjail](https://github.com/google/nsjail) · 2 PR-y scalone upstream.** [#334](https://github.com/google/nsjail/pull/334) zatrzymuje start, gdy nie można nałożyć jawnie wymaganej ochrony montowania. [#337](https://github.com/google/nsjail/pull/337) poprawia przepełnienie przy przeliczaniu limitów zasobów.
+- **[Boxfork](https://github.com/mvplab-ai/boxfork) · 3 PR-y scalone upstream.** [#207](https://github.com/mvplab-ai/boxfork/pull/207) zachowuje oznaczenie daemona na woluminach; [#208](https://github.com/mvplab-ai/boxfork/pull/208) obsługuje zmianę rozmiaru terminala podczas otwierania sesji; [#209](https://github.com/mvplab-ai/boxfork/pull/209) poprawia zamykanie połączeń w narzędziu testowym TLS.
+- **[NeurOSA ↔ OSA Proof](https://github.com/HazEOskA/neurosa-human-brain/pull/16)** · Scalone po obu stronach: runtime One i import kontekstu w [NeurOSA #16](https://github.com/HazEOskA/neurosa-human-brain/pull/16), kontrakt HISTORY i lokalny panel pamięci w [OSA Proof #82](https://github.com/HazEOskA/osa-proof/pull/82). To dowód zmian w kodzie, nie zdalnego działania na telefonie.
+- **[Agent Proof Runtime](https://github.com/HazEOskA/agent-proof-runtime)** · Oddzielny projekt do weryfikacji Proof Bundle. [Raport pojedynczej próby lokalnej](https://github.com/HazEOskA/agent-proof-runtime/blob/6135391d866afab5da7b708316147431b0f625e1/docs/LIVE_VALIDATION.md) dokumentuje wynik `LOCAL_VERIFIED` i brak zewnętrznego zakotwiczenia (`UNANCHORED`).
+
+[Portfolio](https://osatechgpt.dev/) · [Devpost](https://devpost.com/HazEOskA)
+
 <p align="center">
-  <img src="./assets/banery/01-osa-ghost.jpg" width="100%" alt="Baba Jaga / Ghost OSA / Arek" />
+  <img src="./assets/banery/01-osa-ghost.jpg" width="100%" alt="Baba Jaga / Ghost OSA" />
   <br />
   <img src="./assets/ilustracje/osa-city-hero.jpg" width="100%" alt="OSA City — architektura agentów AI, runtime i warstwa dowodowa" />
 </p>
@@ -43,19 +53,6 @@ $ engineering_mode
 
 ---
 
-## Wybrane prace i dowody · Selected work and evidence
-
-Projektuję systemy agentowe z kontrolą wykonania i dowodami, które można ponownie sprawdzić.  
-I design agent systems with execution controls and evidence that can be checked again.
-
-| Projekt | Zakres dowodu |
-|---|---|
-| [Agent Proof Runtime](https://github.com/HazEOskA/agent-proof-runtime) | Pre-alpha. Deterministyczny fixture, Proof Bundle i lokalna weryfikacja `LOCAL_VERIFIED` / `UNANCHORED`. [Studium projektu](https://osatechgpt.dev/agent-proof-runtime/) |
-| [OSA Proof](https://github.com/HazEOskA/osa-proof) | Integracja na Solana Devnet. [Wersjonowany raport, transakcje i granice weryfikacji](https://github.com/HazEOskA/osa-proof/blob/8681e2c7a30d9fee0d7b0c424685c9539c29f63e/docs/STATUS_2026-11-27.md) |
-| [nsjail](https://github.com/google/nsjail) | Dwie poprawki scalone upstream: [#334](https://github.com/google/nsjail/pull/334) i [#337](https://github.com/google/nsjail/pull/337). |
-
-[Portfolio](https://osatechgpt.dev/) · [Devpost](https://devpost.com/HazEOskA)
-
 ## Ekosystem OSA
 
 **To nie jest jedna aplikacja ani pojedynczy framework.** OSA obejmuje runtime agentów, pamięć, kontrolę dostępu, analitykę, automatyzację, narzędzia dla operatora i odrębną warstwę dowodową. Projekty mają różne poziomy dojrzałości — tabela poniżej nie jest deklaracją, że wszystkie działają produkcyjnie.
@@ -73,11 +70,11 @@ I design agent systems with execution controls and evidence that can be checked 
 | **🐝 OSA CORE** | Kernel pracy, organizer, misje, polityki, narzędzia i moduły: Prompt God, Lead Engine, Global Research, Radar | **[HazEOskA/OSA](https://github.com/HazEOskA/OSA)** |
 | **🧾 OSA Proof** | Team Graph → mission → runtime → tracing → evidence → `ProofReceipt` → verifier | **[osa-proof](https://github.com/HazEOskA/osa-proof)** |
 | **⚙️ APR / Agent Proof Runtime** | Kontrakty wykonania, odbiór i niezależna weryfikacja pracy agenta | **[agent-proof-runtime](https://github.com/HazEOskA/agent-proof-runtime)** |
-| **🧠 NeurOSA** | Docelowo: wspólna, trwała pamięć dla agentów przez connector i Brain API | neurosa-human-brain |
+| **🧠 NeurOSA** | Docelowo: wspólna, trwała pamięć dla agentów przez connector i Brain API | [neurosa-human-brain](https://github.com/HazEOskA/neurosa-human-brain) |
 | **☁️ Cloud Workspace** | Jeden pulpit operatora dla infrastruktury, testów, kosztów i ścieżki deployu | **[osa-cloud-workspace](https://github.com/HazEOskA/osa-cloud-workspace)** |
 | **🛡️ Guardian OS** | Multi-agent analysis, decyzje, strategia i kontrola ryzyka | **[guardian-os](https://github.com/HazEOskA/guardian-os)** |
 | **🕵️ Sherlock OSA** | OSINT na danych publicznych, korelacja źródeł, evidence graph i raporty | **[Sherlock OSA](https://github.com/HazEOskA/OSINT-AGENT-SHERLOCK-OSA)** |
-| **🎓 OSA Academy** | Edukacja od podstaw do samodzielnego budowania systemów AI | **[osa-academy](https://github.com/HazEOskA/osa-academy)** · repo utworzone, produkt w przygotowaniu |
+| **🎓 OSA Academy** | Edukacja od podstaw do samodzielnego budowania systemów AI | Projekt w przygotowaniu; brak potwierdzonego publicznego repo |
 | **🔧 Execution Force** | Rejestr umiejętności, uprawnienia, adaptery i operacje agentów | **[osa-execution-force-skills](https://github.com/HazEOskA/osa-execution-force-skills)** |
 | **🌍 Agent World** | Eksperymenty i narzędzia agentowe dla Web3 | **[osa-agent-world](https://github.com/HazEOskA/osa-agent-world)** |
 
@@ -116,7 +113,7 @@ VERDICT       — VERIFIED / FAILED / INCOMPLETE / UNKNOWN
 **Model może zaproponować rezultat. Nie może sam przyznać sobie wiarygodnego PASS.** Hash i `ProofReceipt` pomagają wykazać integralność oraz historię zarejestrowanych artefaktów — nie gwarantują prawdziwości dowolnego twierdzenia modelu.
 
 <p align="center">
-  <img src="./assets/banery/03-mission-flow.jpg" width="100%" alt="Arek / Operating Flow" />
+  <img src="./assets/banery/03-mission-flow.jpg" width="100%" alt="OSA / Operating Flow" />
   <br />
   <img src="./assets/ilustracje/osa-operating-flow.jpg" width="100%" alt="OSA operating flow — od intencji do działania i weryfikacji" />
 </p>
@@ -129,10 +126,10 @@ Zamiast procentów sukcesu bez metodologii: **odsyłam do kodu, dokumentacji, te
 
 | Obszar | Co można sprawdzić | Status opisany w źródłach |
 |:--|:--|:--|
-| **OSA Core** | Kernel, API, runtime, organizer, testy i workflow CI | Kod oraz instrukcja uruchomienia dostępne |
-| **OSA Proof** | Schemat `ProofReceipt`, fixture, release gates, audyt, sample bundle | `v0.1.0` — **BLOCKED** na wymaganych bramkach pełnego wydania |
+| **OSA Core** | Kernel, API, runtime, organizer, testy i workflow CI | Publiczne repo; gotowość poszczególnych modułów nie jest tu oceniana |
+| **OSA Proof** | Schemat `ProofReceipt`, fixture, release gates, audyt, sample bundle | Publiczne artefakty i CI; opisane bramki wydania `v0.1.0` to osobny zakres |
 | **Sherlock OSA** | Kod źródeł OSINT, policy gates, dokumentacja i workflow CI | Publiczne repo i dokumentacja |
-| **OSA Academy** | Repo nowego produktu edukacyjnego | **EARLY** — repo bez opublikowanego README |
+| **OSA Academy** | Repo nowego produktu edukacyjnego | **EARLY** — brak potwierdzonego publicznego repo |
 | **OSA ARCADE** | Samodzielny plik HTML5 z trzema trybami | **OFFLINE** — trzy gry w pliku lokalnym, bez GitHub Pages |
 
 🔎 **Najważniejszy artefakt:** [OSA Proof — release gates i ograniczenia](https://github.com/HazEOskA/osa-proof/blob/release/osa-proof-v0.1.0/docs/release-v0.1.0/BRAMKI.md) · [Przykładowy evidence bundle](https://github.com/HazEOskA/osa-proof/blob/release/osa-proof-v0.1.0/docs/evidence/release-v0.1.0/preview-open-desktop-bundle.json) · [Kod OSA Core](https://github.com/HazEOskA/OSA)
@@ -180,7 +177,7 @@ cloud_portability: goal     # architektura nie powinna wiązać z jednym dostawc
 
 `HTML5 Canvas` · `JavaScript` · `WebAudio` · `localStorage` · `0 dependencies`
 
-**STATUS: TRZY GRY OFFLINE · BRAK PUBLIKACJI**
+**STATUS: TRZY GRY OFFLINE · BEZ POTWIERDZONEGO WDROŻENIA WWW**
 
 </div>
 
@@ -300,7 +297,7 @@ Jeśli interesują Cię systemy agentowe AI, runtime governance, MCP, automatyza
 <div align="center">
 
 <p align="center">
-  <img src="./assets/banery/05-the-stack.jpg" width="100%" alt="ARAS × OSA / Stack District" />
+  <img src="./assets/banery/05-the-stack.jpg" width="100%" alt="OSA / Stack District" />
   <br />
   <img src="./assets/ilustracje/osa-stack-district.jpg" width="100%" alt="OSA Stack District — infrastruktura i komponenty inżynieryjne" />
 </p>
