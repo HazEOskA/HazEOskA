@@ -1,0 +1,12 @@
+:root{--cyan:#d1ff80;--violet:#dfaeff;--green:#c9ff55;--panel:#111710;--frame:#435539}
+body{background:radial-gradient(ellipse at 86% 13%,#202e17 0,transparent 37rem),radial-gradient(ellipse at 0% 40%,#241831 0,transparent 35rem),#090c09}
+.ghost{background:linear-gradient(112deg,#171c11,#10150f 56%,#2c1934);border-color:#647f3c}
+.ghost a{background:#242d13;border-color:#789f32}
+main>div[align=center]{background:#10150f}
+p[align=center]:has(img[src*="osa-ghost/"]){position:relative;margin:22px 0}
+p[align=center] img[src*="osa-ghost/"]{border:1px solid #6b913d;box-shadow:0 12px 45px #051000ad}
+p[align=center]:has(img[src$=".jpg"])::after{content:"";position:absolute;inset:1px;border-radius:13px;pointer-events:none;background:linear-gradient(125deg,#b3ff291f,transparent 37%,transparent 60%,#9137bc24);box-shadow:inset 0 0 28px #1023008c}
+.incident-stages{overflow:hidden;margin:12px 0 26px;padding:12px 15px;border:1px solid #546a37;border-radius:8px;background:#131a0f;color:#d9ebbd;font:700 clamp(12px,2.4vw,16px)/1.5 ui-monospace,monospace;letter-spacing:.07em}
+.incident-stages::after{display:block;content:"";height:2px;margin-top:8px;background:linear-gradient(90deg,transparent,#a9f934,#d398ff,transparent) 0 center/230% 100%;animation:contamination-flow 7s linear infinite}
+@keyframes contamination-flow{to{background-position:-230% center}}
+@media(prefers-reduced-motion:reduce){.incident-stages::after{animation:none}}

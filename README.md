@@ -1,15 +1,15 @@
 <!--
   OSA / HazEOskA — PROFILE README v2.0
   TARGET: github.com/HazEOskA/HazEOskA/README.md
-  STATUS: PUBLISHED PROFILE — GitHub main (19.10.2026).
+  STATUS: PRIVATE PREVIEW — not published.
   Brand: CARBON #0D1117 · WASP GOLD #FFD700 · EMERALD #00E676
-  Design contract: istniejące assets są używane od razu; nowe grafiki dopiero po dodaniu plików.
+  Design contract: README używa grafik OSA Ghost z assets/osa-ghost/.
   Evidence contract: status projektu ≠ status produkcyjny; link do repo ≠ dowód E2E.
 -->
 
 <div align="center">
 
-<img src="./assets/osa-logo.png" width="104" alt="Logo OSA — HazEOskA" />
+<img src="./assets/osa-ghost/osa-logo.png" width="104" alt="Logo OSA — HazEOskA" />
 
 # BARTOSZ „OSA” OSIŃSKI
 
@@ -23,12 +23,12 @@
 [![GitHub](https://img.shields.io/badge/GITHUB-HAZEOSKA-FFFFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117)](https://github.com/HazEOskA)
 [![Architecture](https://img.shields.io/badge/ARCHITECTURE-CONTRACT_FIRST-FFD700?style=for-the-badge&labelColor=0D1117)](#doktryna-inżynieryjna)
 
-**[🌐 OsaTechGPT](https://osatechgpt.dev/)** · **[💻 Engineering Portfolio](https://devops-portfolio-sage.vercel.app/)** · **[🧾 OSA Proof](https://github.com/HazEOskA/osa-proof)**
+**[🌐 OsaTechGPT](https://osatechgpt.dev/)** · **[💻 Engineering Portfolio](https://osatechgpt.dev/)** · **[🧾 OSA Proof](https://github.com/HazEOskA/osa-proof)**
 
 </div>
 
 <p align="center">
-  <img src="./assets/osa-city-hero.jpg" width="100%" alt="OSA City — architektura agentów AI, runtime i warstwa dowodowa" />
+  <img src="./assets/osa-ghost/osa-city-hero.jpg" width="100%" alt="OSA City — architektura agentów AI, runtime i warstwa dowodowa" />
 </p>
 
 <!--
@@ -73,7 +73,7 @@ I design agent systems with execution controls and evidence that can be checked 
 **To nie jest jedna aplikacja ani pojedynczy framework.** OSA obejmuje runtime agentów, pamięć, kontrolę dostępu, analitykę, automatyzację, narzędzia dla operatora i odrębną warstwę dowodową. Projekty mają różne poziomy dojrzałości — tabela poniżej nie jest deklaracją, że wszystkie działają produkcyjnie.
 
 <p align="center">
-  <img src="./assets/osa-city-ecosystem.jpg" width="100%" alt="Mapa ekosystemu OSA — runtime, control plane, brain i proof" />
+  <img src="./assets/osa-ghost/osa-city-ecosystem.jpg" width="100%" alt="Mapa ekosystemu OSA — runtime, control plane, brain i proof" />
 </p>
 
 <!--
@@ -133,7 +133,7 @@ VERDICT       — VERIFIED / FAILED / INCOMPLETE / UNKNOWN
 **Model może zaproponować rezultat. Nie może sam przyznać sobie wiarygodnego PASS.** Hash i `ProofReceipt` pomagają wykazać integralność oraz historię zarejestrowanych artefaktów — nie gwarantują prawdziwości dowolnego twierdzenia modelu.
 
 <p align="center">
-  <img src="./assets/osa-operating-flow.jpg" width="100%" alt="OSA operating flow — od intencji do działania i weryfikacji" />
+  <img src="./assets/osa-ghost/osa-operating-flow.jpg" width="100%" alt="OSA operating flow — od intencji do działania i weryfikacji" />
 </p>
 
 ---
@@ -148,12 +148,12 @@ Zamiast procentów sukcesu bez metodologii: **odsyłam do kodu, dokumentacji, te
 | **OSA Proof** | Schemat `ProofReceipt`, fixture, release gates, audyt, sample bundle | `v0.1.0` — **BLOCKED** na wymaganych bramkach pełnego wydania |
 | **Sherlock OSA** | Kod źródeł OSINT, policy gates, dokumentacja i workflow CI | Publiczne repo i dokumentacja |
 | **OSA Academy** | Repo nowego produktu edukacyjnego | **EARLY** — repo bez opublikowanego README |
-| **OSA ARCADE** | Samodzielny plik HTML5 z trzema trybami | **LOCAL PROTOTYPE** — bez zweryfikowanego GitHub Pages |
+| **OSA ARCADE** | Samodzielny plik HTML5 z trzema trybami | **OFFLINE** — trzy gry w pliku lokalnym, bez GitHub Pages |
 
 🔎 **Najważniejszy artefakt:** [OSA Proof — release gates i ograniczenia](https://github.com/HazEOskA/osa-proof/blob/release/osa-proof-v0.1.0/docs/release-v0.1.0/BRAMKI.md) · [Przykładowy evidence bundle](https://github.com/HazEOskA/osa-proof/blob/release/osa-proof-v0.1.0/docs/evidence/release-v0.1.0/preview-open-desktop-bundle.json) · [Kod OSA Core](https://github.com/HazEOskA/OSA)
 
 <p align="center">
-  <img src="./assets/osa-proof-repo-street.jpg" width="100%" alt="Proof District — repozytoria, zdarzenia i artefakty weryfikacyjne" />
+  <img src="./assets/osa-ghost/osa-proof-repo-street.jpg" width="100%" alt="Proof District — repozytoria, zdarzenia i artefakty weryfikacyjne" />
 </p>
 
 ---
@@ -198,7 +198,7 @@ cloud_portability: goal     # architektura nie powinna wiązać z jednym dostawc
 
 `HTML5 Canvas` · `JavaScript` · `WebAudio` · `localStorage` · `0 dependencies`
 
-**STATUS: IMPLEMENTACJA HTML5 · TEST PRZEGLĄDARKOWY NIEPOTWIERDZONY · BRAK PUBLIKACJI**
+**STATUS: TRZY GRY OFFLINE · BRAK PUBLIKACJI**
 
 </div>
 
@@ -232,11 +232,11 @@ cloud_portability: goal     # architektura nie powinna wiązać z jednym dostawc
 
 `ESC` — powrót do menu. Dźwięki generuje WebAudio, a osobiste rekordy zapisuje przeglądarka przez `localStorage`.
 
-**Uruchomienie prototypu:** pobierz plik `OSA-ARCADE-Flappy-Dino-Pac-Osa-napakowana-osa.html` z paczki gry i otwórz w przeglądarce obsługującej Canvas. Nie wymaga bibliotek ani builda. Dostępność `localStorage` w trybie `file://` zależy od przeglądarki; w razie blokady uruchom prosty serwer lokalny. Sterowanie dotykowe wymaga dopracowania, szczególnie w PAC-OSA.
+**Uruchomienie z paczki:** otwórz [OSA-ARCADE.html](./OSA-ARCADE.html) w przeglądarce. Nie wymaga internetu, bibliotek ani builda. Flappy i Runner obsługują dotknięcie planszy, a PAC-OSA ma przyciski kierunku. Jeśli przeglądarka blokuje `localStorage`, rekord pozostaje w bieżącej sesji.
 
 **Dlaczego brak przycisku „GRAJ TERAZ”?** Link `hazeoska.github.io/osa-arcade` nie wskazuje jeszcze potwierdzonego wdrożenia. Przycisk powinien pojawić się dopiero po publikacji repo, GitHub Pages i teście na desktopie oraz Androidzie.
 
-**Następny poziom (plan, nie implementacja):** finalny sprite sheet napakowanej osy, ekran wyboru gry, poprawione sterowanie mobilne, naprawy restartów i kolizji oraz finałowy boss fight **KING GHOST** w PAC-OSA.
+**Następny poziom (plan, nie implementacja):** finalny sprite sheet napakowanej osy oraz finałowy boss fight **KING GHOST** w PAC-OSA.
 
 ### 🏆 HALL OF FAME
 
@@ -344,7 +344,7 @@ Jeśli interesują Cię systemy agentowe AI, runtime governance, MCP, automatyza
 <div align="center">
 
 <p align="center">
-  <img src="./assets/osa-stack-district.jpg" width="100%" alt="OSA Stack District — infrastruktura i komponenty inżynieryjne" />
+  <img src="./assets/osa-ghost/osa-stack-district.jpg" width="100%" alt="OSA Stack District — infrastruktura i komponenty inżynieryjne" />
 </p>
 
 <!--
@@ -358,7 +358,7 @@ Jeśli interesują Cię systemy agentowe AI, runtime governance, MCP, automatyza
 ### OSA — BUILD. VERIFY. OPERATE.
 
 [![WEBSITE](https://img.shields.io/badge/ENTER-OSATECHGPT.DEV-00E676?style=for-the-badge&labelColor=0D1117)](https://osatechgpt.dev/)
-[![PORTFOLIO](https://img.shields.io/badge/OPEN-ENGINEERING_PORTFOLIO-FFD700?style=for-the-badge&labelColor=0D1117)](https://devops-portfolio-sage.vercel.app/)
+[![PORTFOLIO](https://img.shields.io/badge/OPEN-ENGINEERING_PORTFOLIO-FFD700?style=for-the-badge&labelColor=0D1117)](https://osatechgpt.dev/)
 [![REPOS](https://img.shields.io/badge/EXPLORE-GITHUB_REPOS-FFFFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117)](https://github.com/HazEOskA?tab=repositories)
 
 **„Sprawdź, nie wierz.”** 🐝
