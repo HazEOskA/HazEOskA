@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OSA Arcade · trzy gry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06080c;color:#f2effa;font:16px/1.45 system-ui,sans-serif;color-scheme:dark}main{max-width:740px;margin:auto;padding:16px}.label{color:#66ff94;font:700 13px ui-monospace,monospace;letter-spacing:.15em}h1{margin:4px 0;font-size:clamp(34px,8vw,60px);letter-spacing:-.07em}.muted{color:#b4bfd3}p{margin:5px 0 12px}.menu,.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;font-weight:700;color:#eaf1ff;border:1px solid #395777;background:#111c2c;padding:9px 13px;border-radius:9px;min-height:44px;cursor:pointer;touch-action:manipulation}button[aria-pressed=true],#start{color:#001219;background:#53eaff;border-color:#53eaff}button:focus-visible,canvas:focus-visible{outline:2px solid #65ff8c;outline-offset:3px}canvas{width:100%;display:block;max-height:53vh;object-fit:contain;aspect-ratio:3/2;background:#090e1b;border:1px solid #37526a;border-radius:13px;touch-action:none}.status{border:1px solid #463c66;border-radius:9px;padding:8px 11px;background:#100d1b;margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;font-size:14px}.status strong{color:#f4c656}.pad{display:grid;grid-template-columns:repeat(3, minmax(48px,72px));gap:5px;justify-content:center;margin:10px auto}.pad [data-dir=up]{grid-column:2}.pad [data-dir=left]{grid-column:1;grid-row:2}.pad [data-dir=down]{grid-column:2;grid-row:2}.pad [data-dir=right]{grid-column:3;grid-row:2}#tap{flex:1;background:#152d23;border-color:#388050}[hidden]{display:none!important}.back{color:#6af0ff;font-size:14px}
+</style></head>
+<body><main><div class="label">OSATECH / ARAS × OSA · OFFLINE</div><h1>OSA ARCADE</h1><p class="muted">Trzy gry, jeden bohater. Wybierz tryb, potem naciśnij „Graj”.</p>
+<div class="menu" aria-label="Wybór gry"><button data-mode="flappy" aria-pressed="true">1 · OSO-FLAPPY</button><button data-mode="runner" aria-pressed="false">2 · OSA-RUNNER</button><button data-mode="pac" aria-pressed="false">3 · PAC-OSA</button></div>
+<p id="hint"></p><canvas id="board" width="600" height="400" tabindex="0" aria-label="Plansza gry OSA Arcade"></canvas>
+<div class="status"><span>Wynik: <strong id="score">0</strong></span><span>Rekord: <strong id="best">0</strong></span><span id="state" role="status">Gotowe</span></div>
+<div class="row"><button id="start">Graj</button><button id="pause">Pauza</button><button id="audio" aria-pressed="false">Dźwięk</button><button id="tap">Skok</button></div>
+<div class="pad" id="pad" hidden aria-label="Sterowanie kierunkami"><button data-dir="up" aria-label="W górę">↑</button><button data-dir="left" aria-label="W lewo">←</button><button data-dir="down" aria-label="W dół">↓</button><button data-dir="right" aria-label="W prawo">→</button></div>
+<p class="muted">Rekord jest lokalny. Jeśli przeglądarka blokuje zapis pliku, rekord działa w bieżącej sesji.</p>
+</main><script>
+"use strict";
+const W=600,H=400,canvas=document.querySelector("#board"),ctx=canvas.getContext("2d"),q=s=>document.querySelector(s);
+const keys={flappy:"osa_best_flappy",runner:"osa_best_dino",pac:"osa_best_pac"};
+const hints={flappy:"Przelatuj przez luki. Spacja, ↑ lub dotknięcie planszy daje poderwanie.",runner:"Przeskakuj przeszkody. Spacja, ↑ lub dotknięcie planszy daje skok.",pac:"Zbierz cały miód i omijaj dwa duchy. Strzałki, WASD albo przyciski pod planszą."};
+const mem={};let audio=null,sound=false;function beep(hz){if(!sound||!audio)return;try{const t=audio.currentTime,o=audio.createOscillator(),v=audio.createGain();o.frequency.value=hz;o.type="triangle";v.gain.setValueAtTime(.055,t);v.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(v);v.connect(audio.destination);o.start(t);o.stop(t+.12)}catch{}}
+q("#audio").onclick=async()=>{if(sound){sound=false;q("#audio").setAttribute("aria-pressed","false");return}try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio??=new AC();await audio.resume();sound=true;q("#audio").setAttribute("aria-pressed","true");beep(540)}catch{}};
+let mode="flappy",phase="ready",score=0,g,t0=0;
+const DIR={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}, zero=[0,0];
+const cells=[
+"###################",
+"#........#........#",
+"#.##.###.#.###.##.#",
+"#.................#",
+"###.##.#.#.#.##.###",
+"#......#...#......#",
+"#.####.##.##.####.#",
+"#.................#",
+"#.##.#.#####.#.##.#",
+"#....#...#...#....#",
+"#.####.#.#.#.####.#",
+"#......#...#......#",
+"#.##.#.###.#.##.#.#",
+"#.................#",
+"###################"];
+const best=()=>{try{return Math.max(mem[mode]||0,Number(localStorage.getItem(keys[mode]))||0)}catch{return mem[mode]||0}};
+function save(){const v=Math.max(best(),score);mem[mode]=v;try{localStorage.setItem(keys[mode],String(v))}catch{}}
+function update(){q("#score").textContent=score;q("#best").textContent=best();q("#state").textContent={ready:"Gotowe",running:"Gra trwa",paused:"Pauza",lost:"Koniec gry",won:"Labirynt ukończony"}[phase];q("#pause").textContent=phase==="paused"?"Wznów":"Pauza";q("#pause").disabled=!["running","paused"].includes(phase);q("#start").textContent=phase==="ready"?"Graj":"Restart";}
+function fresh(){score=0;if(mode==="flappy")g={x:111,y:190,v:0,ps:[],next:0,i:0};if(mode==="runner")g={x:96,y:332,v:0,ps:[],next:0,i:0,age:0};if(mode==="pac"){const dots=new Set();cells.forEach((row,y)=>[...row].forEach((c,x)=>{if(c===".")dots.add(y*19+x)}));dots.delete(13*19+1);g={x:1,y:13,d:zero,want:zero,dots,ghosts:[{x:9,y:7,home:[9,7]},{x:17,y:1,home:[17,1]}],move:0,ghost:0,elapsed:0,release:1.55};}}
+function setMode(m){if(!Object.hasOwn(keys,m))return;mode=m;phase="ready";fresh();document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));q("#hint").textContent=hints[m];q("#pad").hidden=m!=="pac";q("#tap").hidden=m==="pac";update();draw()}
+function start(){fresh();phase="running";if(mode==="flappy")g.v=-175;update();canvas.focus({preventScroll:true});}
+function pause(){if(phase==="running"||phase==="paused"){phase=phase==="running"?"paused":"running";update();}}
+function end(p="lost"){phase=p;save();update();beep(p==="won"?740:160);}
+function point(){score++;save();update();beep(620);}
+function action(){if(phase==="paused")return;if(phase!=="running")start();if(mode==="flappy")g.v=-280;if(mode==="runner"&&g.y>=331.95){g.y=332;g.v=-485;}}
+function direction(s){if(phase==="paused"||!DIR[s])return;if(phase!=="running")start();g.want=DIR[s];}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>direction(b.dataset.dir)));
+q("#start").onclick=start;q("#pause").onclick=pause;q("#tap").onclick=action;
+canvas.addEventListener("pointerdown",e=>{if(mode!=="pac"){e.preventDefault();action()}});
+document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat&&e.key==="Escape")return;
+if(e.key==="Escape"){setMode(mode);return}
+if("123".includes(e.key)&&e.key.length===1){setMode(["flappy","runner","pac"][Number(e.key)-1]);return}
+if(e.code==="Space"&&e.target instanceof HTMLButtonElement)return;
+const map={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right"};
+if(mode==="pac"&&map[e.key]){e.preventDefault();direction(map[e.key]);}
+else if(mode!=="pac"&&(e.code==="Space"||e.key==="ArrowUp")){e.preventDefault();if(!e.repeat)action();}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&phase==="running")pause()});
+const open=(x,y)=>cells[y]?.[x]===".";
+function ghostNext(h,gid){const start=h.y*19+h.x,target=g.y*19+g.x,queue=[start],seen=new Set(queue),first=new Map(),dirs=Object.values(DIR),offset=gid?2:0;if(start===target)return;
+for(let i=0;i<queue.length;i++){const k=queue[i],x=k%19,y=Math.floor(k/19);for(let z=0;z<4;z++){const d=dirs[(z+offset)%4],nx=x+d[0],ny=y+d[1],j=ny*19+nx;if(!open(nx,ny)||seen.has(j))continue;seen.add(j);const initial=first.get(k)||[nx,ny];if(j===target){[h.x,h.y]=initial;return}first.set(j,initial);queue.push(j);}}}
+function caught(){return g.ghosts.some(h=>h.x===g.x&&h.y===g.y);}
+function step(dt){
+ if(mode==="flappy"){g.v+=720*dt;g.y+=g.v*dt;g.next-=dt;if(g.next<=0){g.ps.push({x:g.i===0?465:610,cy:[210,165,245,200,230][g.i%5],pass:false});g.i++;g.next=1.62}for(const p of g.ps){p.x-=190*dt;if(g.x+11>p.x&&g.x-11<p.x+58&&(g.y-11<p.cy-66||g.y+11>p.cy+66)){end();return}if(!p.pass&&p.x+58<g.x-11){p.pass=true;point()}}g.ps=g.ps.filter(p=>p.x>-70);if(g.y<12||g.y>386)end();
+ }else if(mode==="runner"){g.age+=dt;g.v+=1100*dt;g.y+=g.v*dt;if(g.y>332){g.y=332;g.v=0}g.next-=dt;const speed=Math.min(405,230+g.age*7);if(g.next<=0){g.ps.push({x:g.i===0?415:610,w:27+(g.i%3)*8,h:29+(g.i%4)*8,pass:false});g.i++;g.next=g.i===1?2.16:1.34+(g.i%3)*.18;}for(const p of g.ps){p.x-=speed*dt;if(g.x+14>p.x&&g.x-14<p.x+p.w&&g.y+27>362-p.h){end();return}if(!p.pass&&p.x+p.w<g.x-14){p.pass=true;point()}}g.ps=g.ps.filter(p=>p.x>-70);
+ }else{g.elapsed+=dt;g.move+=dt;g.ghost+=dt;if(g.move>=.137){g.move-=.137;if(open(g.x+g.want[0],g.y+g.want[1]))g.d=g.want;if((g.d[0]||g.d[1])&&open(g.x+g.d[0],g.y+g.d[1])){g.x+=g.d[0];g.y+=g.d[1];if(caught()){end();return}if(g.dots.delete(g.y*19+g.x))point();if(g.dots.size===0){end("won");return}}}
+ if(g.elapsed>=g.release&&g.ghost>=.38){g.ghost=0;g.ghosts.forEach(ghostNext);if(caught())end()}}
+}
+function bee(x,y,r=14){ctx.fillStyle="#a5faff";ctx.beginPath();ctx.ellipse(x-7,y-10,r*.57,6,-.6,0,Math.PI*2);ctx.ellipse(x+5,y-10,r*.57,6,.6,0,Math.PI*2);ctx.fill();ctx.fillStyle="#ffc64f";ctx.beginPath();ctx.ellipse(x,y,r,r*.75,0,0,Math.PI*2);ctx.fill();ctx.save();ctx.clip();ctx.fillStyle="#23182d";ctx.fillRect(x-5,y-r,5,r*2);ctx.fillRect(x-12,y-r,3,r*2);ctx.restore();ctx.beginPath();ctx.fillStyle="#201832";ctx.arc(x+7,y-2,2.4,0,7);ctx.fill();}
+function draw(){const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#17132f");bg.addColorStop(1,"#041621");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ if(mode==="pac"){const bx=72,by=20,c=24;for(let y=0;y<cells.length;y++)for(let x=0;x<19;x++){if(cells[y][x]==="#"){ctx.fillStyle="#1c3558";ctx.fillRect(bx+x*c+2,by+y*c+2,20,20)}else if(g.dots.has(y*19+x)){ctx.fillStyle="#ffcf60";ctx.beginPath();ctx.arc(bx+x*c+12,by+y*c+12,2.6,0,7);ctx.fill()}}bee(bx+g.x*c+12,by+g.y*c+12,9);g.ghosts.forEach((h,i)=>{const x=bx+h.x*c+12,y=by+h.y*c+12;ctx.fillStyle=i?"#d67dff":"#fc667b";ctx.beginPath();ctx.arc(x,y-2,8,Math.PI,0);ctx.lineTo(x+8,y+7);ctx.lineTo(x-8,y+7);ctx.closePath();ctx.fill();ctx.fillStyle="#fff";ctx.fillRect(x-4,y-2,3,3);ctx.fillRect(x+2,y-2,3,3);});
+ }else{for(let x=0;x<W;x+=46){ctx.strokeStyle="#263248";ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}if(mode==="flappy"){ctx.fillStyle="#ba8150";for(const p of g.ps){ctx.fillRect(p.x,0,58,p.cy-66);ctx.fillRect(p.x,p.cy+66,58,H-p.cy-66)}bee(g.x,g.y)}else{ctx.fillStyle="#63ffd6";ctx.fillRect(0,362,W,2);ctx.fillStyle="#e18c46";for(const p of g.ps)ctx.fillRect(p.x,362-p.h,p.w,p.h);bee(g.x,g.y+14)}}
+ if(phase!=="running"){ctx.fillStyle="#070914cf";ctx.fillRect(0,148,W,102);ctx.font="bold 29px system-ui";ctx.textAlign="center";ctx.fillStyle="#f1effa";const n={flappy:"OSO-FLAPPY",runner:"OSA-RUNNER",pac:"PAC-OSA"}[mode];ctx.fillText({ready:n,paused:"PAUZA",lost:"KONIEC GRY",won:"LABIRYNT UKOŃCZONY"}[phase],W/2,195);ctx.font="16px system-ui";ctx.fillText(phase==="paused"?"Wybierz Wznów":phase==="ready"?"Naciśnij Graj":"Naciśnij Restart",W/2,223);}
+}
+function frame(t){const dt=t0?Math.min(.035,(t-t0)/1000):0;t0=t;if(phase==="running")step(dt);draw();requestAnimationFrame(frame);}
+setMode(mode);requestAnimationFrame(frame);
+</script></body></html>
