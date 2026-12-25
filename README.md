@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="./download.jpg" width="100%" alt="Bartosz OSA Osinski — graffiti train, Google nsjail contributions and OSA engineering portfolio" />
+</p>
 
 
 <div align="center">
