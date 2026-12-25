@@ -5,7 +5,6 @@
 
 <div align="center">
 
-<img src="./assets/osa-ghost/osa-logo.png" width="104" alt="Logo OSA — HazEOskA" />
 
 # BARTOSZ „OSA” OSIŃSKI
 
